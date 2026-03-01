@@ -49,11 +49,9 @@ const renderGifts = async () => {
       }
 }
 
-renderGifts()
-
 const renderGift = async () => {
       const requestedID = parseInt(window.location.href.split('/').pop())
-      
+
       const response = await fetch('/gifts')
       const data = await response.json()
 
@@ -80,4 +78,11 @@ const renderGift = async () => {
 
 }
 
-renderGift()
+const path = window.location.pathname
+const lastSegment = path.split('/').pop()
+
+if (!isNaN(parseInt(lastSegment))) {
+      renderGift()
+} else {
+      renderGifts()
+}

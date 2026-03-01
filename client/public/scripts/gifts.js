@@ -49,14 +49,6 @@ const renderGifts = async () => {
       }
 }
 
-let requestedURL = window.location.href.split('/').pop()
-if (requestedURL) {
-      window.location.href = '../404.html'
-}
-else {
-      renderGifts()
-}
-
 const renderGift = async () => {
       const requestedID = parseInt(window.location.href.split('/').pop())
 
@@ -86,4 +78,11 @@ const renderGift = async () => {
 
 }
 
-renderGift()
+const path = window.location.pathname
+const lastSegment = path.split('/').pop()
+
+if (!isNaN(parseInt(lastSegment))) {
+      renderGift()
+} else {
+      renderGifts()
+}
